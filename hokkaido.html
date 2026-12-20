@@ -83,7 +83,7 @@ a.btn{display:block;text-decoration:none}
 </head>
 <body>
 <div class="app">
-  <header><a class="home" href="./" aria-label="Menu">‹ MENU</a><h1>3分北海道の旅</h1><span class="clock" id="clock">0:00</span></header>
+  <header><a class="home" href="./" aria-label="Menu">‹ MENU</a><h1>北海道の旅</h1><span class="clock" id="clock"></span></header>
   <div class="route" id="route"></div>
   <div class="stage" id="stage">
     <svg id="bg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -206,13 +206,13 @@ const $=id=>document.getElementById(id);
 let gi=0,si=-1,step=0,score=0,quizN=0,t0=0,tick=null,stamps=[];
 const stampSvg=(s,gold)=>`<circle cx="40" cy="40" r="34" fill="none" stroke="${gold?'#c99a2a':s.col}" stroke-width="5"/><circle cx="40" cy="40" r="27" fill="none" stroke="${gold?'#c99a2a':s.col}" stroke-width="1.5"/><text x="40" y="52" font-size="32" font-weight="900" text-anchor="middle" fill="${gold?'#c99a2a':s.col}" font-family="serif">${s.mark}</text>`;
 function route(){$('route').innerHTML=STOPS.map((s,i)=>`<div class="${i<si?'done':i===si?'now':''}"><i></i>${s.r||s.name}</div>`).join('')}
-function clock(){const s=Math.floor((Date.now()-t0)/1000);$('clock').textContent=`旅の時間 ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function clock(){const s=Math.floor((Date.now()-t0)/1000);$('clock').textContent=''}
 function speak(jp,ro,en,w){const wd=$('word');wd.classList.remove('on');if(w){$('wj').textContent=w[0];$('wr').textContent=w[1];$('we').textContent=WEN[w[0]]||'';requestAnimationFrame(()=>requestAnimationFrame(()=>wd.classList.add('on')))}for(const[k,v]of[['jp',jp],['ro',ro],['en',en]])$(k).textContent=v||'';const g=$('guide');g.classList.add('pop');setTimeout(()=>g.classList.remove('pop'),300)}
 function btns(list){$('acts').innerHTML='';list.forEach(([html,fn,cls])=>{const b=document.createElement('button');b.className='btn'+(cls?' '+cls:'');b.innerHTML=html;b.addEventListener('click',fn);$('acts').appendChild(b)});$('acts').firstChild?.focus({preventScroll:true})}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function setScene(k,place){$('bg').innerHTML=BG[k]();$('place').textContent=place}
 function title(){
- setScene('start','Japan');si=-1;route();$('clock').textContent='3分の旅';$('stamp').classList.remove('on');$('who').textContent='ガイドをえらんでね';
+ setScene('start','Japan');si=-1;route();$('clock').textContent='';$('stamp').classList.remove('on');$('who').textContent='ガイドをえらんでね';
  speak('いっしょに北海道を旅しよう！','Issho ni Hokkaidō o tabi shiyō!','Let\'s travel around Hokkaido together!',['よろしくね！','Yoroshiku ne!']);
  $('extra').innerHTML=`<div class="pick" id="pick">${GUIDES.map((g,i)=>`<button data-i="${i}" aria-pressed="${i===gi}"><img src="${g.img}" alt="">${g.label}</button>`).join('')}</div>`;
  $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.i;$('gimg').src=GUIDES[gi].img;$('gimg').alt='ガイドの'+GUIDES[gi].name;[...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -238,7 +238,7 @@ function ending(){
  clearInterval(tick);const sec=Math.floor((Date.now()-t0)/1000);si=STOPS.length;route();setScene('start','旅のおわり');$('stamp').classList.remove('on');
  speak('北海道、ぜんぶ回れたね！ありがとう！','Hokkaidō, zenbu mawareta ne! Arigatō!','We made it all around Hokkaido! Thank you!',['ありがとう！','Arigatō!']);
  $('extra').innerHTML=`<div class="book">${STOPS.map((s,i)=>`<svg viewBox="0 0 80 80" role="img" aria-label="${s.name}のスタンプ">${stampSvg(s,stamps[i])}</svg>`).join('')}</div>
- <p class="result">クイズ ${score} / ${quizN} 正解 ・ 旅の時間 ${Math.floor(sec/60)}分${sec%60}秒</p>
+ <p class="result">クイズ ${score} / ${quizN} 正解</p>
  <p class="note">金色のスタンプは、クイズに正解した場所です。</p>`;
  $('acts').innerHTML=`<a class="btn" href="./">ほかの旅をえらぶ<small>Choose another trip</small></a>`;
  const b=document.createElement('button');b.className='btn opt';b.innerHTML='もう一度旅する<small>Play again</small>';b.addEventListener('click',()=>{STOPS.forEach(s=>delete s.gold);title()});$('acts').appendChild(b)}
